@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11162c">
+  <meta name="description" content="Una carta de la Princesa del universo para Juanmar y Josema">
+  <title>Una carta para Juanmar y Josema</title>
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    :root {
+      --night: #10152b;
+      --night-2: #1d1b38;
+      --paper: #fdf8ef;
+      --paper-edge: #efe2c8;
+      --ink: #382f29;
+      --ink-soft: #6c5d51;
+      --gold: #d4ab68;
+      --glow: rgba(232, 198, 132, 0.28);
+      --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      color: var(--ink);
+      font-family: var(--serif);
+      background: linear-gradient(170deg, var(--night) 0%, var(--night-2) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: max(1.25rem, env(safe-area-inset-top))
+               max(1rem, env(safe-area-inset-right))
+               max(1.5rem, env(safe-area-inset-bottom))
+               max(1rem, env(safe-area-inset-left));
+    }
+
+    /* Cielo estrellado fijo: no se deforma al hacer scroll */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(1px 1px at 12% 14%, rgba(255,255,255,.85) 50%, transparent 51%),
+        radial-gradient(1px 1px at 78% 9%, rgba(255,255,255,.7) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 42% 26%, rgba(255,240,210,.8) 50%, transparent 51%),
+        radial-gradient(1px 1px at 88% 38%, rgba(255,255,255,.65) 50%, transparent 51%),
+        radial-gradient(1px 1px at 22% 62%, rgba(255,255,255,.7) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 63% 78%, rgba(255,240,210,.75) 50%, transparent 51%),
+        radial-gradient(1px 1px at 9% 88%, rgba(255,255,255,.6) 50%, transparent 51%),
+        radial-gradient(1px 1px at 92% 92%, rgba(255,255,255,.7) 50%, transparent 51%),
+        radial-gradient(ellipse at 50% 0%, #2b2850 0%, transparent 60%);
+      animation: centellear 9s ease-in-out infinite;
+    }
+
+    /* Tenue ilusión de luz flotando en la noche */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 45%, var(--glow), transparent 62%);
+      animation: respirar 9s ease-in-out infinite;
+    }
+
+    @keyframes respirar {
+      0%, 100% { opacity: .55; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes centellear {
+      0%, 100% { opacity: .75; }
+      50% { opacity: 1; }
+    }
+
+    /* Portada: el sobre sellado */
+    #cover {
+      display: none;
+      position: relative;
+      z-index: 1;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.6rem;
+      text-align: center;
+      color: #f6ead5;
+      width: 100%;
+      max-width: 22rem;
+      margin: auto;
+    }
+
+    .js #cover { display: flex; }
+    .js.opened #cover { display: none; }
+
+    .envelope {
+      width: 11.5rem;
+      height: 7.5rem;
+      border-radius: 10px;
+      position: relative;
+      background: linear-gradient(155deg, #fbf2e2 0%, #e8d6b8 100%);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, .4), 0 0 45px var(--glow);
+      transform: rotate(-2deg);
+      animation: flotar 5s ease-in-out infinite;
+    }
+
+    .envelope::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background:
+        linear-gradient(30deg, transparent 49.5%, rgba(160, 128, 86, .35) 50%, transparent 51%),
+        linear-gradient(-30deg, transparent 49.5%, rgba(160, 128, 86, .35) 50%, transparent 51%);
+      clip-path: polygon(0 100%, 50% 42%, 100% 100%);
+    }
+
+    .seal {
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      transform: translate(-50%, -50%);
+      width: 2.7rem;
+      height: 2.7rem;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      color: #fff3d6;
+      background: radial-gradient(circle at 35% 30%, #d9a86c, #a8703b);
+      box-shadow: 0 2px 8px rgba(60, 35, 15, .35), inset 0 0 0 2px rgba(255, 240, 210, .35);
+    }
+
+    @keyframes flotar {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-7px) rotate(1deg); }
+    }
+
+    #open {
+      font: inherit;
+      font-size: 1.05rem;
+      letter-spacing: .02em;
+      color: #fff4df;
+      background: rgba(255, 244, 223, .08);
+      border: 1px solid rgba(232, 198, 132, .55);
+      border-radius: 999px;
+      padding: .85rem 1.8rem;
+      cursor: pointer;
+      box-shadow: 0 0 28px rgba(232, 198, 132, .16);
+      transition: background .25s ease, transform .2s ease;
+    }
+
+    #open:hover, #open:focus-visible {
+      background: rgba(255, 244, 223, .16);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .cover-note {
+      margin: 0;
+      font-size: .92rem;
+      line-height: 1.5;
+      color: rgba(246, 234, 213, .72);
+      font-style: italic;
+    }
+
+    /* La carta */
+    #letter {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 36rem;
+      margin: auto;
+      padding: clamp(1.5rem, 6vw, 3rem) clamp(1.25rem, 5.5vw, 3rem);
+      background:
+        radial-gradient(ellipse at 20% 0%, rgba(255, 255, 255, .85), transparent 55%),
+        linear-gradient(180deg, var(--paper) 0%, #f9f1e3 100%);
+      border: 1px solid var(--paper-edge);
+      border-radius: 12px;
+      box-shadow:
+        0 2px 0 rgba(255, 255, 255, .7) inset,
+        0 24px 60px rgba(0, 0, 0, .45),
+        0 0 70px rgba(232, 198, 132, .18);
+    }
+
+    #letter::before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border: 1px solid rgba(212, 171, 104, .35);
+      border-radius: 7px;
+      pointer-events: none;
+    }
+
+    .js:not(.opened) #letter { display: none; }
+    .js.opened #letter { animation: aparecer .9s ease-out both; }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .from, .to {
+      margin: 0;
+      font-size: .92rem;
+      line-height: 1.55;
+      color: var(--ink-soft);
+      letter-spacing: .015em;
+    }
+
+    .from strong, .to strong {
+      font-weight: 600;
+      color: #8c6634;
+    }
+
+    .to { margin-top: .35rem; }
+
+    .adornment {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      margin: 1.5rem 0;
+      color: var(--gold);
+      font-size: .95rem;
+    }
+
+    .adornment::before, .adornment::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, rgba(212, 171, 104, .55), transparent);
+    }
+
+    .greeting, #letter p {
+      margin: 0 0 1.25rem;
+      font-size: clamp(1.05rem, 4.3vw, 1.16rem);
+      line-height: 1.78;
+      text-wrap: pretty;
+    }
+
+    .greeting {
+      font-size: clamp(1.12rem, 4.6vw, 1.25rem);
+      color: #6b4c28;
+    }
+
+    #letter p:last-of-type { margin-bottom: 0; }
+
+    .fin {
+      margin-top: 1.6rem;
+      text-align: center;
+      color: var(--gold);
+      font-size: 1.1rem;
+      letter-spacing: .35em;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="cover">
+    <div class="envelope" aria-hidden="true"><span class="seal">✦</span></div>
+    <button id="open" type="button">Toca para abrir la carta ✨</button>
+    <p class="cover-note">Un mensaje que viene de muy lejos… y de muy cerca.</p>
+  </div>
+
+  <main id="letter" aria-label="Carta para Juanmar y Josema">
+    <p class="from"><strong>De:</strong> La Princesa del mundo mundial (ahora Princesa del universo universal 😉)</p>
+    <p class="to"><strong>Para:</strong> Mis amados sobrinos</p>
+
+    <div class="adornment" aria-hidden="true">✦</div>
+
+    <p class="greeting">Juanmar y Josema,</p>
+
+    <p>Seguramente se estarán preguntando 🤔 cómo es posible que les haga
+    llegar este mensaje 💌. Aunque me encantaría contarles todos los detalles,
+    no puedo hacerlo 🤫, porque alguien más podría leerlo 🥸 y esa información
+    es privilegiada 🔒. Entonces, por ahora bastará con contarles que para el
+    amor ❤️ no existe el tiempo ⏳, ni el espacio, por tanto, no hay lugar en
+    el Universo 🌠 al que no pueda llegar.</p>
+
+    <p>Valiéndome de esa magia 🪄, y aprovechando que es el día de Navidad 🎅
+    en la tierra 🌎, les hago llegar unos pequeños detallitos 🎁 que espero les
+    gusten.</p>
+
+    <p>Juanmar, te regalo mi búho favorito 🦉, el que me cuidaba todas las
+    noches! Ahora que ya eres casi un adolescente seguramente entiendes que no
+    era realmente el peluche lo que me cuidaba, sino mi ilusión 🧙‍♂️ en él, pero
+    ¿sabes qué es lo realmente curioso?, ¡funcionaba!, ¡las ilusiones
+    funcionan! 🤯 Te lo regalo para que cuando lo abrases al dormir 💤, nuestra
+    ilusión te haga sentir que siempre estaré cuidándote 🤗. Vas a ver como
+    funciona! Recuerda, lo esencial solo se ve con los ojos del corazón 😍.</p>
+
+    <p>Josema, te regalo mi futbolista favorito ⚽, el que metía todos los
+    goles mientras yo dormía! Seguramente me recuerdas acostadita en una cama
+    🛌 porque allá mi cuerpo no era muy fuerte 🤭, ¡pero acá no te imaginas!,
+    no solo puedo caminar 🚶‍♀️, ¡puedo correr! 🏃‍♀️, saltar! 🤾‍♀️, bailar! 💃, y hasta
+    juego fútbol y meto goles! 🥅. ¡Sé que ahora te encanta el fútbol y que
+    eres muy fuerte! 💪 (un pajarito calvito me lo contó 🤣), pero una ayudadita
+    siempre es bienvenida, ¿cierto? ¡Cada vez que vayas a jugar un partido
+    importante has lo siguiente… pulsa el balón tres veces y dale un puñito 👊
+    al No.1!, eso te recordará que yo estaré viéndote 👀 y animándote 👏
+    durante el partido. ¡Me encanta la alegría 😀 que tienes y contagias, sigue
+    siempre así! 😚</p>
+
+    <p>Los amo desde el infinito, hasta el infinito y más allá!</p>
+
+    <p>Su tía, "la flaca".</p>
+
+    <div class="fin" aria-hidden="true">✦ ✧ ✦</div>
+
+    <br>
+
+    <p>PD: Como no solo de ilusiónes se vive, ahí les puse también un
+    cariñito "terrenal" 🤑. Disfrutenló!</p>
+
+  </main>
+
+  <script>
+    const openButton = document.getElementById('open');
+    const cover = document.getElementById('cover');
+
+    openButton.addEventListener('click', () => {
+      document.documentElement.classList.add('opened');
+      cover.setAttribute('aria-hidden', 'true');
+      openButton.tabIndex = -1;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
